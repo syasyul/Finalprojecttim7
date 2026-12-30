@@ -1,7 +1,3 @@
-// FILE: menu.cpp
-// Tugas: Menampilkan menu utama dan menu setelah login
-
-// Menu setelah nasabah berhasil login
 void menuNasabah(int indeks) {
     int pilihan;
 
@@ -16,7 +12,6 @@ void menuNasabah(int indeks) {
         cout << "Pilih menu: ";
         cin >> pilihan;
 
-        // Percabangan menggunakan switch
         switch (pilihan) {
             case 1:
                 cekSaldo(indeks);
@@ -39,10 +34,9 @@ void menuNasabah(int indeks) {
             default:
                 cout << "Pilihan tidak valid!" << endl;
         }
-    } while (pilihan != 0);   // ulang terus sampai pilih 0
+    } while (pilihan != 0);
 }
 
-// Menu utama program
 void menuUtama() {
     int pilihan;
 
@@ -56,7 +50,7 @@ void menuUtama() {
         if (pilihan == 1) {
             int indeks = login();
             if (indeks != -1) {
-                menuNasabah(indeks);  // masuk ke menu ATM
+                menuNasabah(indeks);
             }
         } else if (pilihan == 0) {
             cout << "Program selesai." << endl;

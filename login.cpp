@@ -1,22 +1,15 @@
-// FILE: login.cpp
-// Tugas: Mencari rekening dan memeriksa PIN
-
-// Fungsi untuk mencari posisi rekening di array
-// Mengembalikan indeks jika ketemu, -1 jika tidak ketemu
 int cariRekening(string noRekening) {
     for (int i = 0; i < MAKS_NASABAH; i++) {
         if (rekening[i] == noRekening) {
-            return i;   // ketemu, kembalikan posisi
+            return i;
         }
     }
-    return -1;  // tidak ketemu
+    return -1;
 }
 
-// Fungsi login
-// Mengembalikan indeks nasabah jika berhasil, -1 jika gagal
 int login() {
     string noRekening, pinMasuk;
-    int kesempatan = 3;   // batas salah PIN
+    int kesempatan = 3;
 
     cout << "\n========== LOGIN ==========" << endl;
 
@@ -25,13 +18,11 @@ int login() {
 
     int indeks = cariRekening(noRekening);
 
-    // Cek apakah rekening ada
     if (indeks == -1) {
         cout << "Rekening tidak ditemukan!" << endl;
         return -1;
     }
 
-    // Cek PIN (maksimal 3 kali salah)
     while (kesempatan > 0) {
         cout << "Masukkan PIN: ";
         cin >> pinMasuk;
@@ -39,7 +30,7 @@ int login() {
         if (pinMasuk == pin[indeks]) {
             cout << "\nLogin berhasil!" << endl;
             cout << "Selamat datang, " << nama[indeks] << endl;
-            return indeks;   // berhasil, kembalikan indeks
+            return indeks;
         } else {
             kesempatan--;
             cout << "PIN salah! Sisa kesempatan: " << kesempatan << endl;

@@ -1,7 +1,3 @@
-// FILE: transaksi.cpp
-// Tugas: Cek saldo, setor tunai, dan tarik tunai
-
-// Menampilkan saldo nasabah
 void cekSaldo(int indeks) {
     cout << "\n=== CEK SALDO ===" << endl;
     cout << "Nama          : " << nama[indeks] << endl;
@@ -9,7 +5,6 @@ void cekSaldo(int indeks) {
     cout << "Saldo Anda    : Rp" << saldo[indeks] << endl;
 }
 
-// Menambah saldo (setor tunai)
 void setorTunai(int indeks) {
     double nominal;
 
@@ -17,14 +12,11 @@ void setorTunai(int indeks) {
     cout << "Masukkan nominal: Rp";
     cin >> nominal;
 
-    // Validasi nominal
     if (nominal <= 0) {
         cout << "Nominal harus lebih dari 0!" << endl;
     } else {
-        // Tambah saldo
         saldo[indeks] = saldo[indeks] + nominal;
 
-        // Catat ke riwayat
         tambahRiwayat(rekening[indeks], "SETOR", nominal, saldo[indeks]);
 
         cout << "Setor tunai berhasil!" << endl;
@@ -32,7 +24,6 @@ void setorTunai(int indeks) {
     }
 }
 
-// Mengurangi saldo (tarik tunai)
 void tarikTunai(int indeks) {
     double nominal;
 
@@ -40,17 +31,14 @@ void tarikTunai(int indeks) {
     cout << "Masukkan nominal: Rp";
     cin >> nominal;
 
-    // Validasi
     if (nominal <= 0) {
         cout << "Nominal harus lebih dari 0!" << endl;
     } else if (nominal > saldo[indeks]) {
         cout << "Saldo tidak mencukupi!" << endl;
         cout << "Saldo Anda saat ini: Rp" << saldo[indeks] << endl;
     } else {
-        // Kurangi saldo
         saldo[indeks] = saldo[indeks] - nominal;
 
-        // Catat ke riwayat
         tambahRiwayat(rekening[indeks], "TARIK", nominal, saldo[indeks]);
 
         cout << "Penarikan berhasil!" << endl;
